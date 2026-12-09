@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171326" />
+  <title>MOVIE FINDER — Encuentra tu próxima película</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Movie Finder inicio"><span class="brand-mark">✳</span><span>MOVIE<span class="brand-accent">FINDER</span></span></a>
+    <nav class="main-nav">
+      <button class="nav-link active" data-view="discover">Descubrir</button>
+      <button class="nav-link" data-view="favorites">Mis favoritos <span class="favorite-count" id="favoriteCount">0</span></button>
+    </nav>
+    <button class="settings-button" id="settingsButton" aria-label="Configurar API" title="Configurar API">⚙ <span>API</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> TU PRÓXIMA OBSESIÓN EMPIEZA AQUÍ</div>
+        <h1>¿QUÉ VEMOS<br> <span>HOY?</span><i class="hero-star">✳</i></h1>
+        <p>Historias que te atrapan. Películas que se quedan contigo. Encuentra tu siguiente favorita.</p>
+        <form class="searchbar" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Busca una película, un título..." autocomplete="off" />
+          <button type="submit">BUSCAR <span>↗</span></button>
+        </form>
+        <div class="hero-note"><span>✦</span> Explora. Descubre. Repite.</div>
+      </div>
+      <div class="hero-art" aria-label="Collage cinematográfico decorativo">
+        <div class="art-sticker sticker-top">NOW<br>SHOWING</div>
+        <div class="art-card art-card-back"><span>YOUR<br>STORY<br>AWAITS</span></div>
+        <div class="art-card art-card-front">
+          <div class="art-sun"></div><div class="art-orbit"></div>
+          <span class="art-caption">CINEMA<br>IS A FEELING.</span>
+          <span class="art-number">01 / 99</span>
+        </div>
+        <div class="art-sticker sticker-bottom">★ GOOD<br>CHOICE</div>
+        <div class="art-spark">✳</div>
+      </div>
+    </section>
+
+    <section class="quick-stats">
+      <div><strong id="sourceLabel">MODO DEMO</strong><span>FUENTE DE DATOS</span></div>
+      <div><strong>∞</strong><span>HISTORIAS POR DESCUBRIR</span></div>
+      <div><strong>♥</strong><span>TU LISTA PERSONAL</span></div>
+    </section>
+
+    <section class="content-section" id="genreSection">
+      <div class="section-heading">
+        <div><div class="eyebrow">ENCUENTRA TU MOOD</div><h2>Explora por <span>género.</span></h2></div>
+        <span class="section-index">01 — CATEGORÍAS</span>
+      </div>
+      <div class="genre-list" id="genreList">
+        <button class="genre-chip selected" data-genre="all">✳ Todo</button>
+        <button class="genre-chip" data-genre="28">⚡ Acción</button>
+        <button class="genre-chip" data-genre="35">☻ Comedia</button>
+        <button class="genre-chip" data-genre="18">♡ Drama</button>
+        <button class="genre-chip" data-genre="27">☾ Terror</button>
+        <button class="genre-chip" data-genre="878">✦ Ciencia ficción</button>
+        <button class="genre-chip" data-genre="10749">♥ Romance</button>
+      </div>
+    </section>
+
+    <section class="content-section movie-section" id="movieSection">
+      <div class="section-heading">
+        <div><div class="eyebrow" id="sectionEyebrow">LO MÁS VISTO</div><h2 id="sectionTitle">Películas <span>populares.</span></h2></div>
+        <span class="section-index" id="resultCount">02 — SELECCIÓN</span>
+      </div>
+      <div class="status-message" id="statusMessage" role="status">Cargando películas...</div>
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <section class="bottom-banner">
+      <div class="banner-spark">✳</div>
+      <div><div class="eyebrow">NO HAY NADA COMO UNA BUENA HISTORIA</div><h2>Elige tu próxima<br><span>película favorita.</span></h2></div>
+      <a href="#searchInput" class="banner-link">ENCUENTRA UNA <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>MOVIE<span class="brand-accent">FINDER</span></span></a><p>Hecho para amantes del cine. Datos cinematográficos proporcionados por TMDB.</p><span class="footer-year">© 2026</span></footer>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close="detailModal" aria-label="Cerrar">×</button>
+      <div class="detail-poster" id="detailPoster"></div>
+      <div class="detail-copy"><div class="eyebrow" id="detailMeta">DETALLES DE LA PELÍCULA</div><h2 id="detailTitle">Título</h2><div class="detail-rating" id="detailRating"></div><p id="detailOverview"></p><div class="detail-tags" id="detailTags"></div><button class="primary-button" id="detailFavorite">♡ AGREGAR A FAVORITOS</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close="settingsModal" aria-label="Cerrar">×</button>
+      <div class="eyebrow">CONECTA LA INFORMACIÓN</div><h2 id="settingsTitle">Configura tu <span>API.</span></h2>
+      <p>Movie Finder incluye un modo de demostración. Para consultar el catálogo actualizado de TMDB, agrega tu clave API (v3).</p>
+      <label for="apiKeyInput">CLAVE API DE TMDB (V3)</label>
+      <input id="apiKeyInput" type="password" placeholder="Pega aquí tu API key..." autocomplete="off" />
+      <div class="settings-actions"><button class="primary-button" id="saveApiButton">GUARDAR Y CONECTAR ↗</button><button class="text-button" id="demoButton">Usar modo demo</button></div>
+      <p class="small-note">La clave se guarda únicamente en el almacenamiento local de este navegador. No la publiques en GitHub ni la compartas. Consulta las condiciones de uso de TMDB.</p>
+      <a class="external-link" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Solicitar una API key en TMDB ↗</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
